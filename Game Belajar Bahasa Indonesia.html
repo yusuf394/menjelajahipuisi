@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Game Belajar Bahasa Indonesia</title>
+<meta name="description" content="Belajar Bahasa Indonesia sambil main. Pemanasan dulu, lalu mulai main.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Kalam:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kertas:#F6F9FD; --garis:#CFE0F3; --tinta:#1B3A9E; --merah:#C8372F; --hijau:#1F7A47; --teks:#22304A;
+  --ln:36px;
+  color-scheme:light;
+  box-sizing:border-box;
+  -webkit-text-size-adjust:100%; text-size-adjust:100%;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  padding-left:env(safe-area-inset-left,0px);
+  padding-right:env(safe-area-inset-right,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --kertas:#121A2C; --garis:#24304C; --tinta:#9DB4FF; --merah:#FF8078; --hijau:#6BD49A; --teks:#DCE4F5;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --kertas:#121A2C; --garis:#24304C; --tinta:#9DB4FF; --merah:#FF8078; --hijau:#6BD49A; --teks:#DCE4F5;
+  color-scheme:dark;
+}
+@media (max-width:520px){ :root{ --ln:32px; } }
+[hidden]{ display:none!important; }
+
+html{
+  height:100%;
+  scroll-padding-top:env(safe-area-inset-top,0px);
+  background:var(--kertas) linear-gradient(to bottom,transparent calc(var(--ln) - 1px),var(--garis) calc(var(--ln) - 1px)) 0 -7px / 100% var(--ln) repeat-y;
+}
+body{
+  margin:0; min-height:100%;
+  display:flex; justify-content:center;
+  padding-left:28px;
+  font:400 19px/var(--ln) "Atkinson Hyperlegible",system-ui,sans-serif;
+  color:var(--teks);
+}
+main{
+  flex:1; max-width:46rem;
+  border-left:2px solid var(--merah);
+  padding:calc(var(--ln)*2) 24px calc(var(--ln)*3) 32px;
+}
+p{ margin:0; }
+
+.sapa{ display:flex; align-items:center; gap:20px; min-height:calc(var(--ln)*4); }
+h1{
+  margin:0;
+  font:700 clamp(2.3rem,9vw,3.6rem)/calc(var(--ln)*2) "Kalam","Segoe Print",cursive;
+  color:var(--tinta);
+}
+.tulis{ display:block; animation:tulis 1s ease-out both; }
+@keyframes tulis{
+  from{ clip-path:inset(-20% 100% -20% 0); }
+  to{ clip-path:inset(-20% -2% -20% 0); }
+}
+
+.maskot{ width:calc(var(--ln)*2); height:auto; flex:none; overflow:visible; }
+.maskot .m{ display:none; }
+.maskot[data-rasa="biasa"] .m-biasa,
+.maskot[data-rasa="senang"] .m-senang,
+.maskot[data-rasa="oops"] .m-oops{ display:inline; }
+.maskot.loncat{ animation:loncat .5s ease-out; }
+.maskot.goyang{ animation:goyang .4s ease-in-out; }
+@keyframes loncat{
+  35%{ transform:translateY(-14px) rotate(-4deg); }
+  70%{ transform:translateY(0) rotate(2deg); }
+}
+@keyframes goyang{
+  25%{ transform:translateX(-6px) rotate(-3deg); }
+  75%{ transform:translateX(6px) rotate(3deg); }
+}
+
+.intro{ max-width:30rem; margin-bottom:var(--ln); }
+.kecil{ font-size:16px; }
+.teks{
+  display:inline-flex; align-items:center; min-height:44px;
+  background:none; border:0; padding:0; cursor:pointer;
+  font:inherit; font-size:16px; color:var(--tinta); text-decoration:underline;
+}
+
+.nama{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; min-height:calc(var(--ln)*2); margin-bottom:var(--ln); }
+.nama input{
+  flex:1 1 12rem; max-width:18rem; height:calc(var(--ln)*2); padding:0 4px;
+  font:700 1.6rem "Kalam","Segoe Print",cursive; color:var(--tinta);
+  background:transparent; border:0; border-bottom:2px solid var(--tinta); border-radius:0;
+}
+.nama input::placeholder{ color:var(--tinta); opacity:.5; }
+.nama input:focus-visible{ outline:3px solid var(--merah); outline-offset:2px; }
+
+.tombol{
+  display:inline-flex; align-items:center;
+  height:calc(var(--ln)*2); padding:0 36px;
+  background:var(--tinta); color:var(--kertas);
+  font:700 1.35rem "Atkinson Hyperlegible",system-ui,sans-serif;
+  border:0; border-radius:6px; cursor:pointer;
+}
+.tombol.sedang{ padding:0 24px; font-size:1.15rem; }
+.tombol:focus-visible{ outline:3px solid var(--merah); outline-offset:4px; }
+
+.mulai{ display:flex; flex-wrap:wrap; align-items:center; gap:14px; }
+.centang{
+  width:44px; height:36px; flex:none;
+  fill:none; stroke:var(--merah); stroke-width:5;
+  stroke-linecap:round; stroke-linejoin:round;
+  stroke-dasharray:80; stroke-dashoffset:80;
+  transition:stroke-dashoffset .35s ease-out;
+}
+.tombol:focus-visible + .centang{ stroke-dashoffset:0; }
+@media (hover:hover){ .tombol:hover + .centang{ stroke-dashoffset:0; } }
+@media (hover:none){ .centang{ display:none; } }
+
+h2{
+  margin:calc(var(--ln)*3) 0 0;
+  font:700 clamp(1.7rem,6vw,2.2rem)/calc(var(--ln)*2) "Kalam","Segoe Print",cursive;
+  color:var(--tinta);
+}
+.tanya{ margin-top:0; }
+.opsi{ display:flex; flex-wrap:wrap; gap:14px; margin-top:var(--ln); }
+.pilih{
+  min-width:9.5rem; height:calc(var(--ln)*2); padding:0 24px;
+  font:700 1.3rem "Atkinson Hyperlegible",system-ui,sans-serif;
+  color:var(--tinta); background:var(--kertas);
+  border:2px solid var(--tinta); border-radius:8px; cursor:pointer;
+  transition:transform .12s;
+}
+@media (hover:hover){ .pilih:hover:not(:disabled){ transform:translateY(-2px); } }
+.pilih:focus-visible{ outline:3px solid var(--merah); outline-offset:3px; }
+.pilih:disabled{ cursor:default; }
+.pilih.benar{ background:var(--hijau); border-color:var(--hijau); color:var(--kertas); }
+.pilih.salah{ background:var(--merah); border-color:var(--merah); color:var(--kertas); }
+.pilih.pudar{ opacity:.5; }
+.umpan{ margin-top:var(--ln); min-height:calc(var(--ln)*2); max-width:30rem; }
+.kontrol{ display:flex; align-items:center; gap:16px; flex-wrap:wrap; min-height:calc(var(--ln)*2); }
+
+@media (prefers-reduced-motion:reduce){
+  .tulis,.maskot.loncat,.maskot.goyang{ animation:none; }
+  .centang,.pilih{ transition:none; }
+}
+
+button{ touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+h1{ min-width:0; overflow-wrap:anywhere; }
+
+@media (max-width:380px){
+  body{ padding-left:12px; }
+  main{ padding:calc(var(--ln)*2) 14px calc(var(--ln)*3) 16px; }
+  .sapa{ gap:12px; }
+  h1{ font-size:clamp(1.7rem,8.5vw,2.4rem); }
+  .tombol{ padding:0 24px; }
+  .pilih{ min-width:0; flex:1 1 7rem; padding:0 12px; }
+}
+@media (min-width:1200px){
+  :root{ --ln:40px; }
+  body{ font-size:21px; }
+  .kecil{ font-size:18px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="sapa">
+    <svg class="maskot" id="maskot" data-rasa="biasa" viewBox="0 0 80 120" aria-hidden="true">
+      <rect x="18" y="6" width="44" height="18" rx="9" fill="#F4A6B7"/>
+      <rect x="18" y="20" width="44" height="10" fill="#B9C2D0"/>
+      <rect x="18" y="30" width="44" height="68" fill="#F7C531"/>
+      <rect x="18" y="30" width="9" height="68" fill="#E0AC12"/>
+      <polygon points="18,98 62,98 40,119" fill="#F0D3A8"/>
+      <polygon points="33,109 47,109 40,119" fill="#3B4256"/>
+      <circle cx="32" cy="52" r="3.4" fill="#22304A"/>
+      <circle cx="50" cy="52" r="3.4" fill="#22304A"/>
+      <circle cx="28" cy="62" r="4" fill="#F4A6B7" opacity=".7"/>
+      <circle cx="54" cy="62" r="4" fill="#F4A6B7" opacity=".7"/>
+      <path class="m m-biasa" d="M34 66 Q41 71 48 66" fill="none" stroke="#22304A" stroke-width="2.4" stroke-linecap="round"/>
+      <path class="m m-senang" d="M33 64 Q41 78 49 64 Z" fill="#22304A"/>
+      <path class="m m-oops" d="M34 71 Q41 63 48 71" fill="none" stroke="#22304A" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+    <h1><span class="tulis" id="judul">Halo!</span></h1>
+  </div>
+
+  <p class="intro" id="intro">Belajar Bahasa Indonesia sambil main. Siapa namamu?</p>
+  <form class="nama" id="formNama" autocomplete="off">
+    <input id="nama" maxlength="18" placeholder="Tulis namamu" aria-label="Namamu" enterkeyhint="done" autocapitalize="words" autocorrect="off" spellcheck="false">
+    <button type="submit" class="tombol sedang">Oke</button>
+  </form>
+  <p class="kecil" id="gantiWrap" hidden><button type="button" class="teks" id="ganti">Bukan kamu? Ganti nama</button></p>
+
+  <div class="mulai">
+    <button type="button" class="tombol" id="main">Mulai main</button>
+    <svg class="centang" viewBox="0 0 48 40" aria-hidden="true"><path d="M5 22 L18 35 L43 5"/></svg>
+  </div>
+  <p class="kecil">Gamenya terbuka di tab baru.</p>
+
+  <section aria-labelledby="judulSoal">
+    <h2 id="judulSoal">Pemanasan dulu, yuk</h2>
+    <p class="tanya" id="tanya"></p>
+    <div class="opsi" id="opsi"></div>
+    <p class="umpan" id="umpan" aria-live="polite"></p>
+    <div class="kontrol">
+      <button type="button" class="tombol sedang" id="lanjut" hidden>Soal berikutnya</button>
+      <span class="kecil" id="skor"></span>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  var TAUTAN=['https://canva.link','94em1sef8anaw9c'].join('/');
+  var PAIR=[['apotek','apotik'],['analisis','analisa'],['risiko','resiko'],['jadwal','jadual'],['nasihat','nasehat'],['kualitas','kwalitas'],['izin','ijin'],['objek','obyek'],['silakan','silahkan'],['teknik','tehnik'],['frekuensi','frekwensi'],['aktivitas','aktifitas'],['sekadar','sekedar'],['hakikat','hakekat'],['kaus','kaos'],['andal','handal'],['mengubah','merubah']];
+  function $(id){ return document.getElementById(id); }
+  var mk=$('maskot'), judul=$('judul'), intro=$('intro'), form=$('formNama'), inp=$('nama'),
+      gw=$('gantiWrap'), tanya=$('tanya'), opsi=$('opsi'), umpan=$('umpan'), lanjut=$('lanjut'), skor=$('skor');
+  var nama='', soal=[], idx=0, benar=0, sudah=false, tr;
+
+  function ambil(){ try{ return localStorage.getItem('nama')||''; }catch(e){ return ''; } }
+  function simpan(n){ try{ localStorage.setItem('nama',n); }catch(e){} }
+  function acak(a){ for(var j=a.length-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)),t=a[j]; a[j]=a[k]; a[k]=t; } return a; }
+
+  function rasa(r){
+    mk.setAttribute('data-rasa',r);
+    mk.classList.remove('loncat','goyang'); void mk.getBoundingClientRect();
+    mk.classList.add(r==='oops'?'goyang':'loncat');
+    clearTimeout(tr); tr=setTimeout(function(){ mk.setAttribute('data-rasa','biasa'); },2000);
+  }
+
+  function sapa(n,anim){
+    if(n){
+      judul.textContent='Halo, '+n+'!';
+      intro.textContent='Siap belajar Bahasa Indonesia sambil main?';
+      form.hidden=true; gw.hidden=false;
+    }else{
+      judul.textContent='Halo!';
+      intro.textContent='Belajar Bahasa Indonesia sambil main. Siapa namamu?';
+      form.hidden=false; gw.hidden=true;
+    }
+    if(anim){ judul.classList.remove('tulis'); void judul.offsetWidth; judul.classList.add('tulis'); }
+  }
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=inp.value.replace(/\s+/g,' ').trim();
+    if(!n){ inp.focus(); return; }
+    nama=n; simpan(n); sapa(n,true); rasa('senang');
+  });
+  $('ganti').addEventListener('click',function(){
+    inp.value=nama; sapa('',true); inp.focus(); inp.select();
+  });
+
+  $('main').addEventListener('click',function(){
+    rasa('senang');
+    var w=window.open(TAUTAN,'_blank');
+    if(w){ try{ w.opener=null; }catch(e){} } else { location.assign(TAUTAN); }
+  });
+
+  function mulaiLatihan(){
+    soal=acak(PAIR.slice()).slice(0,5); idx=0; benar=0; tampil();
+  }
+  function tampil(){
+    var p=soal[idx]; sudah=false;
+    tanya.textContent='Mana yang penulisannya baku?';
+    umpan.textContent=''; lanjut.hidden=true;
+    skor.textContent='Soal '+(idx+1)+' dari '+soal.length;
+    opsi.textContent='';
+    acak([p[0],p[1]]).forEach(function(k){
+      var b=document.createElement('button');
+      b.type='button'; b.className='pilih'; b.textContent=k;
+      b.addEventListener('click',function(){ jawab(b,k,p[0]); });
+      opsi.appendChild(b);
+    });
+  }
+  function jawab(b,k,kunci){
+    if(sudah) return; sudah=true;
+    var ok=(k===kunci); if(ok) benar++;
+    [].forEach.call(opsi.children,function(x){
+      x.disabled=true;
+      if(x.textContent===kunci) x.classList.add('benar');
+      else x.classList.add(x===b?'salah':'pudar');
+    });
+    umpan.textContent='';
+    var s=document.createElement('strong'); s.textContent=ok?'Betul!':'Belum tepat.';
+    umpan.appendChild(s); umpan.appendChild(document.createTextNode(' Yang baku: '+kunci+'.'));
+    rasa(ok?'senang':'oops');
+    lanjut.textContent=(idx===soal.length-1)?'Lihat hasil':'Soal berikutnya';
+    lanjut.hidden=false; lanjut.focus();
+  }
+  lanjut.addEventListener('click',function(){
+    idx++;
+    if(idx<soal.length){ tampil(); } else { selesai(); }
+  });
+  function selesai(){
+    var n=nama?(', '+nama):'';
+    tanya.textContent='Hasilmu: '+benar+' dari '+soal.length+'.';
+    umpan.textContent=(benar===soal.length)?('Sempurna'+n+'! Sekarang waktunya main.')
+      :(benar>=3)?('Bagus'+n+'! Tinggal sedikit lagi.')
+      :('Tidak apa-apa'+n+', namanya juga pemanasan.');
+    lanjut.hidden=true; skor.textContent=''; opsi.textContent='';
+    var u=document.createElement('button');
+    u.type='button'; u.className='pilih'; u.textContent='Ulangi pemanasan';
+    u.addEventListener('click',mulaiLatihan);
+    opsi.appendChild(u);
+    rasa(benar>=3?'senang':'biasa');
+  }
+
+  nama=ambil(); sapa(nama,false); mulaiLatihan();
+})();
+</script>
+</body>
+</html>
