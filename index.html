@@ -1,315 +1,780 @@
 <!doctype html>
+2
 <html lang="id">
+3
+
+
 <head>
+4
+<!-- Versi dengan game tampil langsung di halaman (iframe). Ganti alamat game di variabel TAUTAN pada bagian script. Hanya jalan kalau di-host sendiri, dan Canva bisa saja menolak ditampilkan di dalam bingkai. -->
+5
 <meta charset="utf-8">
+6
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+7
 <title>Game Belajar Bahasa Indonesia</title>
+8
 <meta name="description" content="Belajar Bahasa Indonesia sambil main. Pemanasan dulu, lalu mulai main.">
+9
 <link rel="preconnect" href="https://fonts.googleapis.com">
+10
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+11
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Kalam:wght@700&display=swap" rel="stylesheet">
+12
 <style>
+13
 :root{
+14
   --kertas:#F6F9FD; --garis:#CFE0F3; --tinta:#1B3A9E; --merah:#C8372F; --hijau:#1F7A47; --teks:#22304A;
+15
   --ln:36px;
+16
   color-scheme:light;
+17
   box-sizing:border-box;
+18
   -webkit-text-size-adjust:100%; text-size-adjust:100%;
+19
   padding-top:env(safe-area-inset-top,0px);
+20
   padding-bottom:env(safe-area-inset-bottom,0px);
+21
   padding-left:env(safe-area-inset-left,0px);
+22
   padding-right:env(safe-area-inset-right,0px);
+23
 }
+24
 @media (prefers-color-scheme:dark){
+25
   :root:not([data-theme="light"]){
+26
     --kertas:#121A2C; --garis:#24304C; --tinta:#9DB4FF; --merah:#FF8078; --hijau:#6BD49A; --teks:#DCE4F5;
+27
     color-scheme:dark;
+28
   }
+29
 }
+30
 :root[data-theme="dark"]{
+31
   --kertas:#121A2C; --garis:#24304C; --tinta:#9DB4FF; --merah:#FF8078; --hijau:#6BD49A; --teks:#DCE4F5;
+32
   color-scheme:dark;
+33
 }
+34
 @media (max-width:520px){ :root{ --ln:32px; } }
+35
 [hidden]{ display:none!important; }
+36
 
+37
 html{
+38
   height:100%;
+39
   scroll-padding-top:env(safe-area-inset-top,0px);
+40
   background:var(--kertas) linear-gradient(to bottom,transparent calc(var(--ln) - 1px),var(--garis) calc(var(--ln) - 1px)) 0 -7px / 100% var(--ln) repeat-y;
+41
 }
+42
 body{
+43
   margin:0; min-height:100%;
+44
   display:flex; justify-content:center;
+45
   padding-left:28px;
+46
   font:400 19px/var(--ln) "Atkinson Hyperlegible",system-ui,sans-serif;
+47
   color:var(--teks);
+48
 }
+49
 main{
-  flex:1; max-width:46rem;
+50
+  flex:1; max-width:62rem; min-width:0;
+51
   border-left:2px solid var(--merah);
+52
   padding:calc(var(--ln)*2) 24px calc(var(--ln)*3) 32px;
+53
 }
+54
 p{ margin:0; }
+55
 
+56
 .sapa{ display:flex; align-items:center; gap:20px; min-height:calc(var(--ln)*4); }
+57
 h1{
+58
   margin:0;
+59
   font:700 clamp(2.3rem,9vw,3.6rem)/calc(var(--ln)*2) "Kalam","Segoe Print",cursive;
+60
   color:var(--tinta);
+61
 }
+62
 .tulis{ display:block; animation:tulis 1s ease-out both; }
+63
 @keyframes tulis{
+64
   from{ clip-path:inset(-20% 100% -20% 0); }
+65
   to{ clip-path:inset(-20% -2% -20% 0); }
+66
 }
+67
 
+68
 .maskot{ width:calc(var(--ln)*2); height:auto; flex:none; overflow:visible; }
+69
 .maskot .m{ display:none; }
+70
 .maskot[data-rasa="biasa"] .m-biasa,
+71
 .maskot[data-rasa="senang"] .m-senang,
+72
 .maskot[data-rasa="oops"] .m-oops{ display:inline; }
+73
 .maskot.loncat{ animation:loncat .5s ease-out; }
+74
 .maskot.goyang{ animation:goyang .4s ease-in-out; }
+75
 @keyframes loncat{
+76
   35%{ transform:translateY(-14px) rotate(-4deg); }
+77
   70%{ transform:translateY(0) rotate(2deg); }
+78
 }
+79
 @keyframes goyang{
+80
   25%{ transform:translateX(-6px) rotate(-3deg); }
+81
   75%{ transform:translateX(6px) rotate(3deg); }
+82
 }
+83
 
+84
 .intro{ max-width:30rem; margin-bottom:var(--ln); }
+85
 .kecil{ font-size:16px; }
+86
 .teks{
+87
   display:inline-flex; align-items:center; min-height:44px;
+88
   background:none; border:0; padding:0; cursor:pointer;
+89
   font:inherit; font-size:16px; color:var(--tinta); text-decoration:underline;
+90
 }
+91
 
+92
 .nama{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; min-height:calc(var(--ln)*2); margin-bottom:var(--ln); }
+93
 .nama input{
+94
   flex:1 1 12rem; max-width:18rem; height:calc(var(--ln)*2); padding:0 4px;
+95
   font:700 1.6rem "Kalam","Segoe Print",cursive; color:var(--tinta);
+96
   background:transparent; border:0; border-bottom:2px solid var(--tinta); border-radius:0;
+97
 }
+98
 .nama input::placeholder{ color:var(--tinta); opacity:.5; }
+99
 .nama input:focus-visible{ outline:3px solid var(--merah); outline-offset:2px; }
+100
 
+101
 .tombol{
+102
   display:inline-flex; align-items:center;
+103
   height:calc(var(--ln)*2); padding:0 36px;
+104
   background:var(--tinta); color:var(--kertas);
+105
   font:700 1.35rem "Atkinson Hyperlegible",system-ui,sans-serif;
+106
   border:0; border-radius:6px; cursor:pointer;
+107
 }
+108
 .tombol.sedang{ padding:0 24px; font-size:1.15rem; }
+109
 .tombol:focus-visible{ outline:3px solid var(--merah); outline-offset:4px; }
+110
 
+111
 .mulai{ display:flex; flex-wrap:wrap; align-items:center; gap:14px; }
+112
 .centang{
+113
   width:44px; height:36px; flex:none;
+114
   fill:none; stroke:var(--merah); stroke-width:5;
+115
   stroke-linecap:round; stroke-linejoin:round;
+116
   stroke-dasharray:80; stroke-dashoffset:80;
+117
   transition:stroke-dashoffset .35s ease-out;
+118
 }
+119
 .tombol:focus-visible + .centang{ stroke-dashoffset:0; }
+120
 @media (hover:hover){ .tombol:hover + .centang{ stroke-dashoffset:0; } }
+121
 @media (hover:none){ .centang{ display:none; } }
+122
 
+123
 h2{
+124
   margin:calc(var(--ln)*3) 0 0;
+125
   font:700 clamp(1.7rem,6vw,2.2rem)/calc(var(--ln)*2) "Kalam","Segoe Print",cursive;
+126
   color:var(--tinta);
+127
 }
+128
 .tanya{ margin-top:0; }
+129
 .opsi{ display:flex; flex-wrap:wrap; gap:14px; margin-top:var(--ln); }
+130
 .pilih{
+131
   min-width:9.5rem; height:calc(var(--ln)*2); padding:0 24px;
+132
   font:700 1.3rem "Atkinson Hyperlegible",system-ui,sans-serif;
+133
   color:var(--tinta); background:var(--kertas);
+134
   border:2px solid var(--tinta); border-radius:8px; cursor:pointer;
+135
   transition:transform .12s;
+136
 }
+137
 @media (hover:hover){ .pilih:hover:not(:disabled){ transform:translateY(-2px); } }
+138
 .pilih:focus-visible{ outline:3px solid var(--merah); outline-offset:3px; }
+139
 .pilih:disabled{ cursor:default; }
+140
 .pilih.benar{ background:var(--hijau); border-color:var(--hijau); color:var(--kertas); }
+141
 .pilih.salah{ background:var(--merah); border-color:var(--merah); color:var(--kertas); }
+142
 .pilih.pudar{ opacity:.5; }
+143
 .umpan{ margin-top:var(--ln); min-height:calc(var(--ln)*2); max-width:30rem; }
+144
 .kontrol{ display:flex; align-items:center; gap:16px; flex-wrap:wrap; min-height:calc(var(--ln)*2); }
+145
 
+146
+.arena{ margin-top:calc(var(--ln)*2); display:flex; flex-direction:column; }
+147
+.alat{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:10px; }
+148
+.alat .spasi{ flex:1; }
+149
+.btn{
+150
+  display:inline-flex; align-items:center; min-height:44px; padding:0 16px;
+151
+  font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;
+152
+  color:var(--tinta); background:var(--kertas);
+153
+  border:2px solid var(--tinta); border-radius:8px; cursor:pointer;
+154
+}
+155
+.btn:focus-visible{ outline:3px solid var(--merah); outline-offset:3px; }
+156
+.layar{
+157
+  position:relative; height:min(80vh,760px); height:min(80dvh,760px);
+158
+  border:2px solid var(--tinta); border-radius:10px; overflow:hidden; background:var(--kertas);
+159
+}
+160
+.layar .muat{ position:absolute; left:0; right:0; top:50%; margin:0; text-align:center; transform:translateY(-50%); }
+161
+.layar iframe{ position:relative; display:block; width:100%; height:100%; border:0; background:transparent; }
+162
+.gagal{ margin-top:var(--ln); max-width:30rem; }
+163
+.arena.penuh{
+164
+  position:fixed; top:0; right:0; bottom:0; left:0; z-index:100; margin:0;
+165
+  padding:max(env(safe-area-inset-top,0px),10px) max(env(safe-area-inset-right,0px),10px) max(env(safe-area-inset-bottom,0px),10px) max(env(safe-area-inset-left,0px),10px);
+166
+  background:var(--kertas);
+167
+}
+168
+.arena.penuh .layar{ flex:1; height:auto; min-height:0; }
+169
+html.kunci{ overflow:hidden; }
+170
+
+171
 @media (prefers-reduced-motion:reduce){
+172
   .tulis,.maskot.loncat,.maskot.goyang{ animation:none; }
+173
   .centang,.pilih{ transition:none; }
+174
 }
+175
 
+176
 button{ touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+177
 h1{ min-width:0; overflow-wrap:anywhere; }
+178
 
+179
 @media (max-width:380px){
+180
   body{ padding-left:12px; }
+181
   main{ padding:calc(var(--ln)*2) 14px calc(var(--ln)*3) 16px; }
+182
   .sapa{ gap:12px; }
+183
   h1{ font-size:clamp(1.7rem,8.5vw,2.4rem); }
+184
   .tombol{ padding:0 24px; }
+185
   .pilih{ min-width:0; flex:1 1 7rem; padding:0 12px; }
+186
 }
+187
 @media (min-width:1200px){
+188
   :root{ --ln:40px; }
+189
   body{ font-size:21px; }
+190
   .kecil{ font-size:18px; }
+191
 }
+192
 </style>
+193
 </head>
+194
 <body>
+195
 <main>
+196
   <div class="sapa">
+197
     <svg class="maskot" id="maskot" data-rasa="biasa" viewBox="0 0 80 120" aria-hidden="true">
+198
       <rect x="18" y="6" width="44" height="18" rx="9" fill="#F4A6B7"/>
+199
       <rect x="18" y="20" width="44" height="10" fill="#B9C2D0"/>
+200
       <rect x="18" y="30" width="44" height="68" fill="#F7C531"/>
+201
       <rect x="18" y="30" width="9" height="68" fill="#E0AC12"/>
+202
       <polygon points="18,98 62,98 40,119" fill="#F0D3A8"/>
+203
       <polygon points="33,109 47,109 40,119" fill="#3B4256"/>
+204
       <circle cx="32" cy="52" r="3.4" fill="#22304A"/>
+205
       <circle cx="50" cy="52" r="3.4" fill="#22304A"/>
+206
       <circle cx="28" cy="62" r="4" fill="#F4A6B7" opacity=".7"/>
+207
       <circle cx="54" cy="62" r="4" fill="#F4A6B7" opacity=".7"/>
+208
       <path class="m m-biasa" d="M34 66 Q41 71 48 66" fill="none" stroke="#22304A" stroke-width="2.4" stroke-linecap="round"/>
+209
       <path class="m m-senang" d="M33 64 Q41 78 49 64 Z" fill="#22304A"/>
+210
       <path class="m m-oops" d="M34 71 Q41 63 48 71" fill="none" stroke="#22304A" stroke-width="2.4" stroke-linecap="round"/>
+211
     </svg>
+212
     <h1><span class="tulis" id="judul">Halo!</span></h1>
+213
   </div>
+214
 
+215
   <p class="intro" id="intro">Belajar Bahasa Indonesia sambil main. Siapa namamu?</p>
+216
   <form class="nama" id="formNama" autocomplete="off">
+217
     <input id="nama" maxlength="18" placeholder="Tulis namamu" aria-label="Namamu" enterkeyhint="done" autocapitalize="words" autocorrect="off" spellcheck="false">
+218
     <button type="submit" class="tombol sedang">Oke</button>
+219
   </form>
+220
   <p class="kecil" id="gantiWrap" hidden><button type="button" class="teks" id="ganti">Bukan kamu? Ganti nama</button></p>
+221
 
+222
   <div class="mulai">
+223
     <button type="button" class="tombol" id="main">Mulai main</button>
+224
     <svg class="centang" viewBox="0 0 48 40" aria-hidden="true"><path d="M5 22 L18 35 L43 5"/></svg>
+225
   </div>
-  <p class="kecil">Gamenya terbuka di tab baru.</p>
+226
+  <p class="kecil">Gamenya langsung main di halaman ini.</p>
+227
 
-  <section aria-labelledby="judulSoal">
-    <h2 id="judulSoal">Pemanasan dulu, yuk</h2>
-    <p class="tanya" id="tanya"></p>
-    <div class="opsi" id="opsi"></div>
-    <p class="umpan" id="umpan" aria-live="polite"></p>
-    <div class="kontrol">
-      <button type="button" class="tombol sedang" id="lanjut" hidden>Soal berikutnya</button>
-      <span class="kecil" id="skor"></span>
+228
+  <section class="arena" id="arena" aria-label="Game" hidden>
+229
+    <div class="alat">
+230
+      <button type="button" class="btn" id="penuh">Layar penuh</button>
+231
+      <button type="button" class="btn" id="tabBaru">Buka di tab baru</button>
+232
+      <span class="spasi"></span>
+233
+      <button type="button" class="btn" id="tutup">Tutup game</button>
+234
     </div>
+235
+    <div class="layar" id="layar">
+236
+      <p class="muat">Menyiapkan game…</p>
+237
+      <iframe id="bingkai" title="Game belajar Bahasa Indonesia" allow="fullscreen; autoplay; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+238
+    </div>
+239
+    <p class="gagal kecil" id="gagal" hidden>Game belum bisa tampil di sini. Coba buka lewat tombol “Buka di tab baru” di atas.</p>
+240
   </section>
+241
+
+242
+  <section aria-labelledby="judulSoal">
+243
+    <h2 id="judulSoal">Pemanasan dulu, yuk</h2>
+244
+    <p class="tanya" id="tanya"></p>
+245
+    <div class="opsi" id="opsi"></div>
+246
+    <p class="umpan" id="umpan" aria-live="polite"></p>
+247
+    <div class="kontrol">
+248
+      <button type="button" class="tombol sedang" id="lanjut" hidden>Soal berikutnya</button>
+249
+      <span class="kecil" id="skor"></span>
+250
+    </div>
+251
+  </section>
+252
 </main>
+253
 <script>
+254
 (function(){
-  var TAUTAN=['https://canva.link','94em1sef8anaw9c'].join('/');
+255
+  var TAUTAN='https://badger-j4x5b7.my.canva.site/';
+256
   var PAIR=[['apotek','apotik'],['analisis','analisa'],['risiko','resiko'],['jadwal','jadual'],['nasihat','nasehat'],['kualitas','kwalitas'],['izin','ijin'],['objek','obyek'],['silakan','silahkan'],['teknik','tehnik'],['frekuensi','frekwensi'],['aktivitas','aktifitas'],['sekadar','sekedar'],['hakikat','hakekat'],['kaus','kaos'],['andal','handal'],['mengubah','merubah']];
+257
   function $(id){ return document.getElementById(id); }
+258
   var mk=$('maskot'), judul=$('judul'), intro=$('intro'), form=$('formNama'), inp=$('nama'),
+259
       gw=$('gantiWrap'), tanya=$('tanya'), opsi=$('opsi'), umpan=$('umpan'), lanjut=$('lanjut'), skor=$('skor');
+260
   var nama='', soal=[], idx=0, benar=0, sudah=false, tr;
+261
 
+262
   function ambil(){ try{ return localStorage.getItem('nama')||''; }catch(e){ return ''; } }
+263
   function simpan(n){ try{ localStorage.setItem('nama',n); }catch(e){} }
+264
   function acak(a){ for(var j=a.length-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)),t=a[j]; a[j]=a[k]; a[k]=t; } return a; }
+265
 
+266
   function rasa(r){
+267
     mk.setAttribute('data-rasa',r);
+268
     mk.classList.remove('loncat','goyang'); void mk.getBoundingClientRect();
+269
     mk.classList.add(r==='oops'?'goyang':'loncat');
+270
     clearTimeout(tr); tr=setTimeout(function(){ mk.setAttribute('data-rasa','biasa'); },2000);
+271
   }
+272
 
+273
   function sapa(n,anim){
+274
     if(n){
+275
       judul.textContent='Halo, '+n+'!';
+276
       intro.textContent='Siap belajar Bahasa Indonesia sambil main?';
+277
       form.hidden=true; gw.hidden=false;
+278
     }else{
+279
       judul.textContent='Halo!';
+280
       intro.textContent='Belajar Bahasa Indonesia sambil main. Siapa namamu?';
+281
       form.hidden=false; gw.hidden=true;
+282
     }
+283
     if(anim){ judul.classList.remove('tulis'); void judul.offsetWidth; judul.classList.add('tulis'); }
+284
   }
+285
 
+286
   form.addEventListener('submit',function(e){
+287
     e.preventDefault();
+288
     var n=inp.value.replace(/\s+/g,' ').trim();
+289
     if(!n){ inp.focus(); return; }
+290
     nama=n; simpan(n); sapa(n,true); rasa('senang');
+291
   });
+292
   $('ganti').addEventListener('click',function(){
+293
     inp.value=nama; sapa('',true); inp.focus(); inp.select();
+294
   });
+295
 
-  $('main').addEventListener('click',function(){
-    rasa('senang');
+296
+  var arena=$('arena'), bingkai=$('bingkai'), penuh=$('penuh'), gagal=$('gagal'), btnMain=$('main'), dibuka=false;
+297
+  function muat(){
+298
+    bingkai.src='about:blank';
+299
+    setTimeout(function(){ if(dibuka) bingkai.src=TAUTAN; },60);
+300
+  }
+301
+  function bukaTab(){
+302
     var w=window.open(TAUTAN,'_blank');
+303
     if(w){ try{ w.opener=null; }catch(e){} } else { location.assign(TAUTAN); }
+304
+  }
+305
+  function layarPenuh(on){
+306
+    arena.classList.toggle('penuh',on);
+307
+    document.documentElement.classList.toggle('kunci',on);
+308
+    penuh.textContent=on?'Keluar layar penuh':'Layar penuh';
+309
+    if(!on) arena.scrollIntoView({block:'start'});
+310
+  }
+311
+  btnMain.addEventListener('click',function(){
+312
+    rasa('senang');
+313
+    gagal.hidden=true; dibuka=true; muat();
+314
+    btnMain.textContent='Ulang dari awal';
+315
+    if(arena.hidden){
+316
+      arena.hidden=false;
+317
+      arena.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+318
+    }
+319
   });
+320
+  penuh.addEventListener('click',function(){ layarPenuh(!arena.classList.contains('penuh')); });
+321
+  $('tabBaru').addEventListener('click',bukaTab);
+322
+  $('tutup').addEventListener('click',function(){
+323
+    arena.classList.remove('penuh'); document.documentElement.classList.remove('kunci');
+324
+    penuh.textContent='Layar penuh';
+325
+    dibuka=false; bingkai.src='about:blank'; arena.hidden=true;
+326
+    btnMain.textContent='Mulai main'; btnMain.focus();
+327
+  });
+328
+  document.addEventListener('keydown',function(e){
+329
+    if(e.key==='Escape'&&arena.classList.contains('penuh')) layarPenuh(false);
+330
+  });
+331
+  document.addEventListener('securitypolicyviolation',function(e){
+332
+    var d=e.effectiveDirective||e.violatedDirective||'';
+333
+    if(dibuka&&/frame|child|default/.test(d)) gagal.hidden=false;
+334
+  });
+335
 
+336
   function mulaiLatihan(){
+337
     soal=acak(PAIR.slice()).slice(0,5); idx=0; benar=0; tampil();
+338
   }
+339
   function tampil(){
+340
     var p=soal[idx]; sudah=false;
+341
     tanya.textContent='Mana yang penulisannya baku?';
+342
     umpan.textContent=''; lanjut.hidden=true;
+343
     skor.textContent='Soal '+(idx+1)+' dari '+soal.length;
+344
     opsi.textContent='';
+345
     acak([p[0],p[1]]).forEach(function(k){
+346
       var b=document.createElement('button');
+347
       b.type='button'; b.className='pilih'; b.textContent=k;
+348
       b.addEventListener('click',function(){ jawab(b,k,p[0]); });
+349
       opsi.appendChild(b);
+350
     });
+351
   }
+352
   function jawab(b,k,kunci){
+353
     if(sudah) return; sudah=true;
+354
     var ok=(k===kunci); if(ok) benar++;
+355
     [].forEach.call(opsi.children,function(x){
+356
       x.disabled=true;
+357
       if(x.textContent===kunci) x.classList.add('benar');
+358
       else x.classList.add(x===b?'salah':'pudar');
+359
     });
+360
     umpan.textContent='';
+361
     var s=document.createElement('strong'); s.textContent=ok?'Betul!':'Belum tepat.';
+362
     umpan.appendChild(s); umpan.appendChild(document.createTextNode(' Yang baku: '+kunci+'.'));
+363
     rasa(ok?'senang':'oops');
+364
     lanjut.textContent=(idx===soal.length-1)?'Lihat hasil':'Soal berikutnya';
+365
     lanjut.hidden=false; lanjut.focus();
+366
   }
+367
   lanjut.addEventListener('click',function(){
+368
     idx++;
+369
     if(idx<soal.length){ tampil(); } else { selesai(); }
+370
   });
+371
   function selesai(){
+372
     var n=nama?(', '+nama):'';
+373
     tanya.textContent='Hasilmu: '+benar+' dari '+soal.length+'.';
+374
     umpan.textContent=(benar===soal.length)?('Sempurna'+n+'! Sekarang waktunya main.')
+375
       :(benar>=3)?('Bagus'+n+'! Tinggal sedikit lagi.')
+376
       :('Tidak apa-apa'+n+', namanya juga pemanasan.');
+377
     lanjut.hidden=true; skor.textContent=''; opsi.textContent='';
+378
     var u=document.createElement('button');
+379
     u.type='button'; u.className='pilih'; u.textContent='Ulangi pemanasan';
+380
     u.addEventListener('click',mulaiLatihan);
+381
     opsi.appendChild(u);
+382
     rasa(benar>=3?'senang':'biasa');
+383
   }
+384
 
+385
   nama=ambil(); sapa(nama,false); mulaiLatihan();
+386
 })();
+387
 </script>
+388
 </body>
+389
 </html>
+390
